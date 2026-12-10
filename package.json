@@ -21,8 +21,8 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@cosmic-arcana/sdk": "^0.1.2",
-    "@cosmic-arcana/contracts": "^0.1.0",
+    "@cosmic-arcana/sdk": "github:Cosmic-Arcana/cosmic-arcana-sdk#semver:^0.1.3",
+    "@cosmic-arcana/contracts": "github:Cosmic-Arcana/cosmic-arcana-contracts#semver:^0.1.1",
     "@nestjs/microservices": "^12.5.1",
     "@modelcontextprotocol/express": "^2.0.0",
     "@modelcontextprotocol/node": "^2.0.0",
@@ -67,7 +67,9 @@
       "ts"
     ],
     "rootDir": "src",
-    "moduleNameMapper": { "^@/(.*)$": "<rootDir>/$1" },
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/$1"
+    },
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
