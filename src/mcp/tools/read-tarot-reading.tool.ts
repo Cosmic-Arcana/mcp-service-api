@@ -111,7 +111,7 @@ export class ReadTarotReadingTool {
             ),
         );
       } catch (error) {
-        const cause = error instanceof RpcCallError ? error.originalError : error;
+        const cause: unknown = error instanceof RpcCallError ? error.originalError : error;
         if (attempt === 2 || !isTransientRpcFailure(cause)) throw error;
       } finally {
         await client.close();

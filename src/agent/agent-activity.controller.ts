@@ -1,6 +1,11 @@
 import { Controller, Get, Sse } from '@nestjs/common';
 import { Observable, interval, map, merge } from 'rxjs';
-import { AgentScope, CurrentUser, RequireScopes, type AgentActivityFeedV1 } from '@cosmic-arcana/sdk';
+import {
+  AgentScope,
+  CurrentUser,
+  RequireScopes,
+  type AgentActivityFeedV1,
+} from '@cosmic-arcana/sdk';
 import { AgentActivityStore } from './agent-activity.store';
 
 const HEARTBEAT_MS = 25_000;

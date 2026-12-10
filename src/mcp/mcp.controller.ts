@@ -1,11 +1,7 @@
 import { All, Body, Controller, Headers, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { RPC_CORRELATION_ID_METADATA_KEY } from '@cosmic-arcana/contracts';
-import {
-  resolveCorrelationId,
-  runWithCorrelationId,
-  type AgentActorV1,
-} from '@cosmic-arcana/sdk';
+import { resolveCorrelationId, runWithCorrelationId, type AgentActorV1 } from '@cosmic-arcana/sdk';
 import { AgentActivityRecorder } from '../agent/agent-activity.recorder';
 import { runWithAgentContext } from '../agent/agent-context.storage';
 import { AgentIdentityPort } from '../agent/agent-identity.port';
