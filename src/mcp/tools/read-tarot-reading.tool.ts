@@ -10,12 +10,12 @@ import {
   getCorrelationId,
   RpcCallError,
   toRpcCallError,
+  type OboTokenExchangeRequest,
 } from '@cosmic-arcana/sdk';
 import {
   SpreadScope,
   TAROT_MESSAGE_PATTERNS,
   type GetTarotReadingRequestV1,
-  type OboTokenExchangeRequest,
   type SpreadDetailsV1,
   RPC_CORRELATION_ID_METADATA_KEY,
 } from '@cosmic-arcana/contracts';
