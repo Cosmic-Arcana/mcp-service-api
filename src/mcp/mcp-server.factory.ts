@@ -2,10 +2,14 @@ import { Injectable } from '@nestjs/common';
 import { McpServer } from '@modelcontextprotocol/server';
 import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from './mcp.constants';
 import { PreviousReadingsTool } from './tools/previous-readings.tool';
+import { ReadTarotReadingTool } from './tools/read-tarot-reading.tool';
 
 @Injectable()
 export class McpServerFactory {
-  constructor(private readonly previousReadings: PreviousReadingsTool) {}
+  constructor(
+    private readonly previousReadings: PreviousReadingsTool,
+    private readonly readTarotReading: ReadTarotReadingTool,
+  ) {}
 
   /**
    * Called once per MCP session rather than once per process: a server instance owns the
@@ -18,6 +22,7 @@ export class McpServerFactory {
     });
 
     this.previousReadings.register(server);
+    this.readTarotReading.register(server);
 
     return server;
   }

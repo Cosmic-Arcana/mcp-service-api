@@ -1,6 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import type { AgentActorV1 } from '@cosmic-arcana/sdk';
+
 export interface AgentContext {
-  subjectToken: string | null;
+  sessionId: string;
+  actor: AgentActorV1 | null;
+  subjectToken?: string | null;
 }
 
 /**
