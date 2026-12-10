@@ -4,6 +4,7 @@ import type { AgentActorV1 } from '@cosmic-arcana/sdk';
 export interface AgentContext {
   sessionId: string;
   actor: AgentActorV1 | null;
+  subjectToken?: string | null;
 }
 
 /**

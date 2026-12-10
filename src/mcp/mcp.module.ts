@@ -5,11 +5,18 @@ import { McpServerFactory } from './mcp-server.factory';
 import { McpService } from './mcp.service';
 import { RejectedToolCalls } from './rejected-tool-calls';
 import { PreviousReadingsTool } from './tools/previous-readings.tool';
+import { ReadTarotReadingTool } from './tools/read-tarot-reading.tool';
 
 @Module({
   imports: [ReadingsModule],
   controllers: [McpController],
-  providers: [McpServerFactory, McpService, PreviousReadingsTool, RejectedToolCalls],
+  providers: [
+    McpServerFactory,
+    McpService,
+    PreviousReadingsTool,
+    ReadTarotReadingTool,
+    RejectedToolCalls,
+  ],
   exports: [McpService],
 })
 export class McpModule {}
