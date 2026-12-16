@@ -4,6 +4,8 @@ import type { CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import {
   authenticatedRpcEnvelope,
   exchangeOboToken,
+  OBO_ACTOR_TOKEN_TYPE,
+  requestAgentToken,
   OBO_SUBJECT_TOKEN_TYPE,
   OBO_TOKEN_EXCHANGE_GRANT,
   attachCorrelationMetadata,
@@ -59,21 +61,29 @@ export class ReadTarotReadingTool {
       throw new Error('Tarot OBO integration is not configured');
     }
 
+    const tokenEndpoint = `${identityBaseUrl}/oauth2/token`;
+    const correlationHeaders = getCorrelationId()
+      ? { [RPC_CORRELATION_ID_METADATA_KEY]: getCorrelationId()! }
+      : undefined;
+    const agent = await requestAgentToken(
+      tokenEndpoint,
+      { clientId, clientSecret },
+      { timeoutMs: 5_000, headers: correlationHeaders },
+    );
+
     const exchangeRequest: OboTokenExchangeRequest = {
       grant_type: OBO_TOKEN_EXCHANGE_GRANT,
       subject_token_type: OBO_SUBJECT_TOKEN_TYPE,
-      client_id: clientId,
-      client_secret: clientSecret,
       subject_token: context.subjectToken,
+      actor_token: agent.access_token,
+      actor_token_type: OBO_ACTOR_TOKEN_TYPE,
       audience: tarotAudience,
       scope: SpreadScope.READ,
     };
-    const obo = await exchangeOboToken(`${identityBaseUrl}/oauth2/token`, exchangeRequest, {
+    const obo = await exchangeOboToken(tokenEndpoint, exchangeRequest, {
       timeoutMs: 5_000,
       maxAttempts: 3,
-      headers: getCorrelationId()
-        ? { [RPC_CORRELATION_ID_METADATA_KEY]: getCorrelationId()! }
-        : undefined,
+      headers: correlationHeaders,
     });
 
     const request: GetTarotReadingRequestV1 = { readingId };
