@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { MCP_TOOLS } from '@cosmic-arcana/sdk';
 import { previousReadingsInputSchema } from '@cosmic-arcana/sdk/mcp';
-import { AgentActivityRecorder } from '../agent/agent-activity.recorder';
+import { AgentActivityRecorder } from '../agent/agent-activity.recorder.js';
 
 interface ToolCall {
   name: string;

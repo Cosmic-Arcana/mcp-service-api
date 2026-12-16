@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { AUTH_GUARDS, AuthModule } from '@cosmic-arcana/sdk';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { McpModule } from './mcp/mcp.module';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { McpModule } from './mcp/mcp.module.js';
 
 @Module({
   imports: [

@@ -1,7 +1,7 @@
-import { runWithAgentContext } from '../agent/agent-context.storage';
-import { AgentActivityRecorder } from '../agent/agent-activity.recorder';
-import { InMemoryAgentActivityStore } from '../agent/in-memory-agent-activity.store';
-import { RejectedToolCalls } from './rejected-tool-calls';
+import { runWithAgentContext } from '../agent/agent-context.storage.js';
+import { AgentActivityRecorder } from '../agent/agent-activity.recorder.js';
+import { InMemoryAgentActivityStore } from '../agent/in-memory-agent-activity.store.js';
+import { RejectedToolCalls } from './rejected-tool-calls.js';
 
 const actor = { userId: 'user-1', agent: 'claude', scopes: ['readings:read'] };
 

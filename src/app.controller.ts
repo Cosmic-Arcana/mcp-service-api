@@ -1,6 +1,6 @@
 import { Controller, Get } from '@nestjs/common';
 import { Public } from '@cosmic-arcana/sdk';
-import { AppService } from './app.service';
+import { AppService } from './app.service.js';
 
 @Public()
 @Controller()

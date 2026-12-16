@@ -1,11 +1,12 @@
+import { jest } from '@jest/globals';
 import { previousReadingsOutputSchema } from '@cosmic-arcana/sdk/mcp';
-import { AgentActivityRecorder } from '../../agent/agent-activity.recorder';
-import { InMemoryAgentActivityStore } from '../../agent/in-memory-agent-activity.store';
-import { runWithAgentContext } from '../../agent/agent-context.storage';
-import { MockReadingHistoryAdapter } from '../../readings/mock-reading-history.adapter';
-import { MOCK_READINGS } from '../../readings/mock-readings.fixture';
-import { ReadingHistoryPort } from '../../readings/reading-history.port';
-import { PreviousReadingsTool } from './previous-readings.tool';
+import { AgentActivityRecorder } from '../../agent/agent-activity.recorder.js';
+import { InMemoryAgentActivityStore } from '../../agent/in-memory-agent-activity.store.js';
+import { runWithAgentContext } from '../../agent/agent-context.storage.js';
+import { MockReadingHistoryAdapter } from '../../readings/mock-reading-history.adapter.js';
+import { MOCK_READINGS } from '../../readings/mock-readings.fixture.js';
+import { ReadingHistoryPort } from '../../readings/reading-history.port.js';
+import { PreviousReadingsTool } from './previous-readings.tool.js';
 
 const actor = { userId: 'user-1', agent: 'claude', scopes: ['readings:read'] };
 

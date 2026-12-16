@@ -6,7 +6,7 @@ import {
   RequireScopes,
   type AgentActivityFeedV1,
 } from '@cosmic-arcana/sdk';
-import { AgentActivityStore } from './agent-activity.store';
+import { AgentActivityStore } from './agent-activity.store.js';
 
 const HEARTBEAT_MS = 25_000;
 

@@ -6,7 +6,7 @@ import {
   type NodeMcpRequestHandler,
   type NodeServerResponseLike,
 } from '@modelcontextprotocol/node';
-import { McpServerFactory } from './mcp-server.factory';
+import { McpServerFactory } from './mcp-server.factory.js';
 import { getCorrelationId } from '@cosmic-arcana/sdk';
 
 @Injectable()

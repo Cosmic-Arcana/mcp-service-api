@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { AgentActorV1 } from '@cosmic-arcana/sdk';
 import { getCorrelationId } from '@cosmic-arcana/sdk';
-import { AgentIdentityPort } from './agent-identity.port';
+import { AgentIdentityPort } from './agent-identity.port.js';
 
 interface OboClaims {
   sub?: unknown;

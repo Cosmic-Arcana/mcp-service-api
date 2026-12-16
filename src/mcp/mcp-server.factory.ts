@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { McpServer } from '@modelcontextprotocol/server';
-import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from './mcp.constants';
-import { PreviousReadingsTool } from './tools/previous-readings.tool';
-import { ReadTarotReadingTool } from './tools/read-tarot-reading.tool';
+import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from './mcp.constants.js';
+import { PreviousReadingsTool } from './tools/previous-readings.tool.js';
+import { ReadTarotReadingTool } from './tools/read-tarot-reading.tool.js';
 
 @Injectable()
 export class McpServerFactory {

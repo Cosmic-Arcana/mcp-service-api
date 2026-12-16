@@ -1,10 +1,10 @@
 import { Global, Module } from '@nestjs/common';
-import { AgentActivityController } from './agent-activity.controller';
-import { AgentActivityRecorder } from './agent-activity.recorder';
-import { AgentActivityStore } from './agent-activity.store';
-import { AgentIdentityPort } from './agent-identity.port';
-import { InMemoryAgentActivityStore } from './in-memory-agent-activity.store';
-import { OboTokenIdentityAdapter } from './obo-token-identity.adapter';
+import { AgentActivityController } from './agent-activity.controller.js';
+import { AgentActivityRecorder } from './agent-activity.recorder.js';
+import { AgentActivityStore } from './agent-activity.store.js';
+import { AgentIdentityPort } from './agent-identity.port.js';
+import { InMemoryAgentActivityStore } from './in-memory-agent-activity.store.js';
+import { OboTokenIdentityAdapter } from './obo-token-identity.adapter.js';
 
 @Global()
 @Module({

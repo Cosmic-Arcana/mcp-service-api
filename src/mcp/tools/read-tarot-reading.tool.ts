@@ -21,7 +21,7 @@ import {
 } from '@cosmic-arcana/contracts';
 import { z } from 'zod';
 import { catchError, firstValueFrom, throwError, timeout } from 'rxjs';
-import { getAgentContext } from '../../agent/agent-context.storage';
+import { getAgentContext } from '../../agent/agent-context.storage.js';
 
 @Injectable()
 export class ReadTarotReadingTool {

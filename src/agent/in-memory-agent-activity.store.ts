@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { AgentActivityEventV1, AgentActivityFeedV1, AgentSessionV1 } from '@cosmic-arcana/sdk';
-import { AgentActivityStore, type AgentActivityListener } from './agent-activity.store';
+import { AgentActivityStore, type AgentActivityListener } from './agent-activity.store.js';
 
 const EVENTS_PER_USER = 200;
 
