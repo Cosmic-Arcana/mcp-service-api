@@ -20,7 +20,7 @@
     "test:e2e": "NODE_OPTIONS=--experimental-vm-modules jest --config ./test/jest-e2e.json --runInBand"
   },
   "dependencies": {
-    "@cosmic-arcana/sdk": "github:Cosmic-Arcana/cosmic-arcana-sdk#semver:^0.1.4",
+    "@cosmic-arcana/sdk": "github:Cosmic-Arcana/cosmic-arcana-sdk#semver:^0.1.5",
     "@cosmic-arcana/contracts": "github:Cosmic-Arcana/cosmic-arcana-contracts#semver:^0.1.2",
     "@nestjs/microservices": "^12.5.1",
     "@modelcontextprotocol/express": "^2.0.0",
