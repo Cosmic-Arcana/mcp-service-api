@@ -6,8 +6,8 @@ import {
   type PreviousReadingsOutputV1,
 } from '@cosmic-arcana/sdk';
 import { previousReadingsInputSchema, previousReadingsOutputSchema } from '@cosmic-arcana/sdk/mcp';
-import { AgentActivityRecorder } from '../../agent/agent-activity.recorder';
-import { ReadingHistoryPort } from '../../readings/reading-history.port';
+import { AgentActivityRecorder } from '../../agent/agent-activity.recorder.js';
+import { ReadingHistoryPort } from '../../readings/reading-history.port.js';
 
 @Injectable()
 export class PreviousReadingsTool {

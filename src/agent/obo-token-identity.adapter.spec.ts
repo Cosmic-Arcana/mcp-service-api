@@ -1,4 +1,4 @@
-import { OboTokenIdentityAdapter } from './obo-token-identity.adapter';
+import { OboTokenIdentityAdapter } from './obo-token-identity.adapter.js';
 
 const token = (claims: Record<string, unknown>): string =>
   `header.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.signature`;

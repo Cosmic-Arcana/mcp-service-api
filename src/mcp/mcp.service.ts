@@ -6,7 +6,8 @@ import {
   type NodeMcpRequestHandler,
   type NodeServerResponseLike,
 } from '@modelcontextprotocol/node';
-import { McpServerFactory } from './mcp-server.factory';
+import { McpServerFactory } from './mcp-server.factory.js';
+import { getCorrelationId } from '@cosmic-arcana/sdk';
 
 @Injectable()
 export class McpService implements OnModuleInit {
@@ -23,6 +24,7 @@ export class McpService implements OnModuleInit {
         this.logger.error('mcp request failed', {
           errorName: error.name,
           errorMessage: error.message,
+          correlationId: getCorrelationId(),
         }),
     });
   }

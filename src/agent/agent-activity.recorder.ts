@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { AgentActivityEventV1, AgentActivityKindV1, AgentActorV1 } from '@cosmic-arcana/sdk';
-import { AgentActivityStore } from './agent-activity.store';
-import { getAgentContext } from './agent-context.storage';
+import { AgentActivityStore } from './agent-activity.store.js';
+import { getAgentContext } from './agent-context.storage.js';
 
 /** Payloads are trimmed before they are stored: the feed is a view, not a transcript. */
 const MAX_PAYLOAD_CHARS = 4_000;

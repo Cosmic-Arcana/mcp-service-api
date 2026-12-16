@@ -1,13 +1,13 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { AgentActorV1 } from '@cosmic-arcana/sdk';
-import { AgentIdentityPort } from './agent-identity.port';
+import { getCorrelationId } from '@cosmic-arcana/sdk';
+import { AgentIdentityPort } from './agent-identity.port.js';
 
 interface OboClaims {
   sub?: unknown;
   scope?: unknown;
   act?: { sub?: unknown } | string | null;
 }
-
 /**
  * Reads the on-behalf-of claims of the presented token: `sub` is the user, `act` is the agent
  * acting for them (RFC 8693).
@@ -49,6 +49,7 @@ export class OboTokenIdentityAdapter implements AgentIdentityPort {
       this.logger.warn('agent token payload is not readable', {
         errorName: name,
         errorMessage: message,
+        correlationId: getCorrelationId(),
       });
       return null;
     }
